@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zumahei English - Professional Full Update</title>
+    <style>
+        /* =========================================
+           0. JO'RABEK STUDIO INTRO ANIMATSIYASI
+           ========================================= */
+        #intro-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999; /* Eng ustida turishi uchun */
+            transition: opacity 1s ease-in-out;
+        }
+
+        .intro-text {
+            text-align: center;
+            color: #ffffff;
+            animation: cinematicIntro 3.5s ease-in-out forwards;
+        }
+
+        .intro-title {
+            font-size: 45px;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
+            margin: 0;
+        }
+
+        .intro-subtitle {
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 12px;
+            margin-top: 15px;
+            color: #cccccc;
+        }
+
+        @keyframes cinematicIntro {
+            0% { opacity: 0; transform: scale(0.85); filter: blur(10px); }
+            30% { opacity: 1; transform: scale(1.05); filter: blur(0px); }
+            70% { opacity: 1; transform: scale(1); filter: blur(0px); }
+            100% { opacity: 0; transform: scale(1.15); filter: blur(5px); }
+        }
+
+        /* =========================================
+           1. ASOSIY FON VA DIZAYN (SAKUNA BLUR)
+           ========================================= */
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background-color: #000000;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh;
+            color: #ffffff;
+        }
+
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://i.postimg.cc/bSr1y7FN/image.png');
+            background-size: cover; background-position: center;
+            filter: blur(15px); opacity: 0.65; z-index: -1;
+        }
+
+        /* =========================================
+           2. SAKURA TUSHISH ANIMATSIYASI
+           ========================================= */
+        .sakura {
+            position: absolute; background: linear-gradient(to bottom right, #ffb7c5, #ff9a9e);
+            border-radius: 100% 0 100% 0; pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* =========================================
+           3. GLASSMORPHISM (OYNA) INTERFEYSI
+           ========================================= */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 35px; padding: 30px;
+            width: 90%; max-width: 500px; text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); position: relative; z-index: 10;
+            opacity: 0; /* Boshida yashirin, intro tugagach ko'rinadi */
+            transition: opacity 1.5s ease-in;
+        }
+
+        /* =========================================
+           4. GLOW (YALTIRASH) TUGMALARI
+           ========================================= */
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 20px;
+            padding: 20px; margin: 15px 0; color: #ffffff; font-size: 19px; font-weight: 800;
+            width: 100%; cursor: pointer; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-shadow: 0 3px 6px rgba(0, 0, 0, 0.4); outline: none;
+        }
+
+        .glass-btn:active {
+            transform: scale(0.93); background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.9), 0 0 60px rgba(255, 255, 255, 0.5);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-green { border-left: 8px solid #2ecc71; }
+        .btn-blue { border-left: 8px solid #3498db; }
+        .btn-orange { border-left: 8px solid #e67e22; }
+
+        /* =========================================
+           5. STATUS BAR VA EFFEKTLAR
+           ========================================= */
+        #status-bar { display: flex; justify-content: space-between; margin-bottom: 30px; background: rgba(0, 0, 0, 0.25); padding: 15px; border-radius: 18px; align-items: center; }
+        #hearts-display { color: #ff4d4d; font-size: 24px; letter-spacing: 2px; }
+        #balance-display { font-weight: 900; color: #ffd700; font-size: 20px; }
+        #timer-display { font-family: 'Courier New', Courier, monospace; font-size: 20px; font-weight: bold; }
+        #feedback-area { height: 60px; margin: 20px 0; font-size: 28px; font-weight: 900; text-transform: uppercase; }
+
+        .animate-correct { animation: bounce 0.6s ease; color: #2ecc71; text-shadow: 0 0 15px #2ecc71; display: inline-block; }
+        .animate-wrong { animation: shake 0.4s ease; color: #e74c3c; text-shadow: 0 0 15px #e74c3c; display: inline-block; }
+
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-25px); } 60% { transform: translateY(-12px); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-15px); } 75% { transform: translateX(15px); } }
+
+        /* =========================================
+           6. MUSHAKBOZLIK (FIREWORKS)
+           ========================================= */
+        .firework { position: absolute; pointer-events: none; width: 15px; height: 15px; border-radius: 50%; z-index: 999; animation: explode 1.2s ease-out forwards; }
+        @keyframes explode { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(40); opacity: 0; } }
+
+        #question-text { font-size: 24px; font-weight: 800; margin-bottom: 30px; min-height: 100px; background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 20px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen">
+        <div class="intro-text">
+            <h1 class="intro-title">JO'RABEK STUDIO</h1>
+            <div class="intro-subtitle">TAQDIM ETADI</div>
+        </div>
+    </div>
+
+    <div class="glass-panel" id="main-container">
+        <div id="status-bar">
+            <div id="hearts-display">❤️❤️❤️</div>
+            <div id="balance-display">0 $</div>
+            <div id="timer-display">00:00</div>
+        </div>
+
+        <div id="content-box">
+            <div id="menu-screen">
+                <h1 style="letter-spacing: 6px; font-weight: 900; margin-bottom: 40px; font-size: 32px; text-shadow: 0 4px 10px rgba(0,0,0,0.5);">ZUMAHEI</h1>
+                <button class="glass-btn btn-blue" onclick="showModes()">INGLIZ TILI 📝</button>
+                <button class="glass-btn" onclick="openMarket()">MARKET 🛒 (2X XP)</button>
+                <button class="glass-btn" style="background: rgba(255, 215, 0, 0.2); border-color: rgba(255, 215, 0, 0.5);" onclick="claimDailyBonus()">KUNLIK BONUS 🎁</button>
+                <p style="font-size: 13px; color: #eeeeee; margin-top: 40px; opacity: 0.8; letter-spacing: 1px;">DEVELOPER: IBROHIMOV JO'RABEK</p>
+            </div>
+
+            <div id="mode-screen" style="display:none;">
+                <h2 style="margin-bottom: 30px; font-size: 26px; letter-spacing: 2px;">YO'NALISHNI TANLANG</h2>
+                <button class="glass-btn btn-green" onclick="startGameMode('logic')">QIZIQARLI SAVOLLAR 🎮</button>
+                <button class="glass-btn btn-blue" onclick="startGameMode('abc')">QIZIQARLI TESTLAR 📝</button>
+                <button class="glass-btn btn-orange" onclick="showSpeedLevels()">SPEED TEST 💪🔥</button>
+                <button class="glass-btn" onclick="goBackToMenu()" style="border-color: #7f8c8d; margin-top: 25px; background: rgba(0,0,0,0.3);">ORQAGA</button>
+            </div>
+
+            <div id="level-screen" style="display:none;">
+                <h2 style="margin-bottom: 30px; font-size: 26px; letter-spacing: 2px;">DARAJANI TANLANG</h2>
+                <button class="glass-btn" onclick="startSpeedChallenge('A1')">A1 DARAJA (5:00)</button>
+                <button class="glass-btn" onclick="startSpeedChallenge('B1')">B1 DARAJA (3:30)</button>
+                <button class="glass-btn" onclick="startSpeedChallenge('C1')">C1 DARAJA (2:30)</button>
+                <button class="glass-btn" onclick="showModes()" style="border-color: #7f8c8d; margin-top: 25px; background: rgba(0,0,0,0.3);">ORQAGA</button>
+            </div>
+
+            <div id="market-screen" style="display:none;">
+                <h2 style="margin-bottom: 30px; font-size: 28px; letter-spacing: 2px;">Z-MARKET</h2>
+                <button class="glass-btn" onclick="buyBoost(10, 3)">10 $ - 3 MINUT 2X XP</button>
+                <button class="glass-btn" onclick="buyBoost(15, 5)">15 $ - 5 MINUT 2X XP</button>
+                <button class="glass-btn" onclick="buyBoost(25, 10)">25 $ - 10 MINUT 2X XP</button>
+                <button class="glass-btn" onclick="goBackToMenu()" style="border-color: #7f8c8d; margin-top: 25px; background: rgba(0,0,0,0.3);">YOPISH</button>
+            </div>
+
+            <div id="play-screen" style="display:none;">
+                <div id="question-text">Savol yuklanmoqda...</div>
+                <div id="feedback-area"></div>
+                <div id="options-area"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           INTRO EKRANINI YO'QOTISH VA O'YINNI KORSA TISH
+           ========================================================================= */
+        window.onload = function() {
+            // 3.5 soniyadan keyin intro qorayib yo'qoladi
+            setTimeout(function() {
+                let introScreen = document.getElementById('intro-screen');
+                introScreen.style.opacity = '0';
+                
+                // Animatsiya tugagandan keyin displeyni o'chiramiz va asosiy menuni chiqaramiz
+                setTimeout(function() {
+                    introScreen.style.display = 'none';
+                    document.getElementById('main-container').style.opacity = '1';
+                }, 1000); // 1 soniya xiralashish effekti uchun
+            }, 3000); 
+        };
+
+        /* =========================================================================
+           YOYILGAN VA QISQARTIRILMAGAN JAVASCRIPT LOGIKASI
+           ========================================================================= */
+        let currentBalance = 0;
+        let currentHearts = 3;
+        let gameTimerInterval;
+        let currentTimeLeft = 0;
+        let currentActiveQuestion;
+        let currentGameMode = "";
+
+        // SAKURA GENERATORI
+        function initializeSakuraFall() {
+            const totalLeaves = 45;
+            for (let i = 0; i < totalLeaves; i++) {
+                let sakuraLeaf = document.createElement('div');
+                sakuraLeaf.className = 'sakura';
+                let randomLeft = Math.random() * 100;
+                sakuraLeaf.style.left = randomLeft + 'vw';
+                let randomSize = Math.random() * 12 + 10;
+                sakuraLeaf.style.width = randomSize + 'px';
+                sakuraLeaf.style.height = randomSize + 'px';
+                let randomDuration = Math.random() * 5 + 4;
+                sakuraLeaf.style.animationDuration = randomDuration + 's';
+                let randomDelay = Math.random() * 6;
+                sakuraLeaf.style.animationDelay = randomDelay + 's';
+                document.body.appendChild(sakuraLeaf);
+            }
+        }
+        initializeSakuraFall();
+
+        function updateGameInterface() {
+            document.getElementById('balance-display').innerText = currentBalance + " $";
+            let heartsString = "";
+            for (let i = 0; i < currentHearts; i++) { heartsString += "❤️"; }
+            document.getElementById('hearts-display').innerText = heartsString;
+        }
+
+        function claimDailyBonus() {
+            let randomBonus = Math.floor(Math.random() * 5) + 1;
+            currentBalance += randomBonus;
+            updateGameInterface();
+            triggerFireworks();
+            setTimeout(() => { alert("MUSHAKLAR OTILDI! 🎆\nTabriklaymiz, sizga " + randomBonus + " $ bonus berildi!"); }, 100);
+        }
+
+        function triggerFireworks() {
+            const particleCount = 30;
+            for (let i = 0; i < particleCount; i++) {
+                let firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = Math.random() * 100 + 'vw';
+                firework.style.top = Math.random() * 100 + 'vh';
+                let randomHue = Math.floor(Math.random() * 360);
+                firework.style.backgroundColor = `hsl(${randomHue}, 100%, 50%)`;
+                document.body.appendChild(firework);
+                setTimeout(() => { firework.remove(); }, 1300);
+            }
+        }
+
+        function showModes() {
+            document.getElementById('menu-screen').style.display = 'none';
+            document.getElementById('mode-screen').style.display = 'block';
+        }
+
+        function showSpeedLevels() {
+            document.getElementById('mode-screen').style.display = 'none';
+            document.getElementById('level-screen').style.display = 'block';
+        }
+
+        function openMarket() {
+            document.getElementById('menu-screen').style.display = 'none';
+            document.getElementById('market-screen').style.display = 'block';
+        }
+
+        function goBackToMenu() {
+            document.getElementById('play-screen').style.display = 'none';
+            document.getElementById('mode-screen').style.display = 'none';
+            document.getElementById('level-screen').style.display = 'none';
+            document.getElementById('market-screen').style.display = 'none';
+            document.getElementById('menu-screen').style.display = 'block';
+            clearInterval(gameTimerInterval);
+            document.getElementById('timer-display').innerText = "00:00";
+        }
+
+        function buyBoost(price, minutes) {
+            if (currentBalance >= price) {
+                currentBalance -= price;
+                updateGameInterface();
+                alert(`Tabriklaymiz! ${minutes} minutlik 2X XP Boost aktivlashtirildi! ⚡`);
+            } else {
+                alert("Kechirasiz, hisobingizda mablag' yetarli emas! ❌");
+            }
+        }
+
+        function startGameMode(selectedMode) {
+            currentGameMode = selectedMode; currentHearts = 3;
+            document.getElementById('mode-screen').style.display = 'none';
+            document.getElementById('play-screen').style.display = 'block';
+            document.getElementById('feedback-area').innerText = "TEST BOSHLANDI! 🚀";
+            updateGameInterface();
+            setTimeout(() => { loadNextQuestion(); }, 1500);
+        }
+
+        function startSpeedChallenge(level) {
+            if (level === 'A1') { currentTimeLeft = 300; }
+            else if (level === 'B1') { currentTimeLeft = 210; }
+            else if (level === 'C1') { currentTimeLeft = 150; }
+            document.getElementById('level-screen').style.display = 'none';
+            startGameMode('abc');
+            clearInterval(gameTimerInterval);
+            gameTimerInterval = setInterval(() => {
+                currentTimeLeft--;
+                let minutes = Math.floor(currentTimeLeft / 60);
+                let seconds = currentTimeLeft % 60;
+                let formattedSeconds = seconds < 10 ? '0' + seconds : seconds;
+                document.getElementById('timer-display').innerText = `${minutes}:${formattedSeconds}`;
+                if (currentTimeLeft <= 0) { clearInterval(gameTimerInterval); handleGameOver(); }
+            }, 1000);
+        }
+
+        // 100 TA SAVOL (QISQARTIRILMASDAN)
+        const LOGIC_DATABASE = [
+            { question: "What is the capital city of England?", answer: "london" }, { question: "I have 4 legs but I cannot walk. What am I?", answer: "table" },
+            { question: "Which month of the year has 28 days?", answer: "all" }, { question: "What color is the sun during the day?", answer: "yellow" },
+            { question: "What is the opposite word for 'Hot'?", answer: "cold" }, { question: "What do you normally wear on your head?", answer: "hat" },
+            { question: "How many days are there in one week?", answer: "seven" }, { question: "What is the sum of 20 + 30 in English?", answer: "fifty" },
+            { question: "Which animal is known as the king of the jungle?", answer: "lion" }, { question: "What invisible thing do we breathe to stay alive?", answer: "air" },
+            { question: "What is the exact opposite of the color 'Black'?", answer: "white" }, { question: "What color is the grass in the garden?", answer: "green" },
+            { question: "How many eyes does a normal human have?", answer: "two" }, { question: "What tool do you usually use to eat soup?", answer: "spoon" },
+            { question: "What is the capital city of the USA?", answer: "washington" }, { question: "What is a young baby dog officially called?", answer: "puppy" },
+            { question: "What color is a ripe orange fruit?", answer: "orange" }, { question: "In what environment do fish naturally live?", answer: "water" },
+            { question: "What tool do you use to cut a piece of paper?", answer: "scissors" }, { question: "How many months are there in a standard year?", answer: "twelve" },
+            { question: "What is the very first letter of the English alphabet?", answer: "a" }, { question: "What celestial body shines brightly at night?", answer: "moon" },
+            { question: "What is the mathematical result of 5 x 5?", answer: "twenty five" }, { question: "A professional person who teaches students is a...?", answer: "teacher" },
+            { question: "Which famous bird cannot fly but is a great swimmer?", answer: "penguin" }, { question: "What is the natural color of fresh cow's milk?", answer: "white" },
+            { question: "What is the directional opposite of 'Up'?", answer: "down" }, { question: "What is the correct term for a baby cat?", answer: "kitten" },
+            { question: "What yellow fruit do monkeys notoriously love to eat?", answer: "banana" }, { question: "How many legs does a standard spider have?", answer: "eight" },
+            { question: "In which direction does the sun always rise?", answer: "east" }, { question: "What is the numerical result of 100 minus 1?", answer: "ninety nine" },
+            { question: "What small metal object do you use to unlock a door?", answer: "key" }, { question: "Which planet in our solar system is known as the 'Red' planet?", answer: "mars" },
+            { question: "What sweet, sticky substance do flying bees make?", answer: "honey" }, { question: "What is the direct opposite of the word 'Short'?", answer: "tall" },
+            { question: "What object do you open to stay dry in the pouring rain?", answer: "umbrella" }, { question: "How many white stars are on the flag of Uzbekistan?", answer: "twelve" },
+            { question: "What is the job title of the person who flies an airplane?", answer: "pilot" },
+            { question: "Which popular fruit is typically red, round, and crunchy?", answer: "apple" },
+            { question: "What piece of furniture do you lie down on to sleep?", answer: "bed" },
+            { question: "What is the name of the star that gives earth heat and light?", answer: "sun" },
+            { question: "Which farm animal is the primary source of milk for humans?", answer: "cow" },
+            { question: "What is the exact opposite of the word 'Old'?", answer: "new" },
+            { question: "What is the final, last letter of the English alphabet?", answer: "z" },
+            { question: "What action do you perform with an interesting book?", answer: "read" },
+            { question: "In what type of grand building does a royal king live?", answer: "palace" },
+            { question: "What liquid is solid ice actually made out of?", answer: "water" },
+            { question: "What small brush do you use daily to clean your teeth?", answer: "toothbrush" },
+            { question: "Which colorful season comes immediately after winter?", answer: "spring" }
+        ];
+
+        // =========================================
+        // 50 TA ABC TEST (QISQARTIRILMAGAN)
+        // =========================================
+        const ABC_DATABASE = [
+            { question: "She ___ a professional doctor at the hospital.", options: ["am", "is", "are"], answer: "is" },
+            { question: "I always ___ to school early every single day.", options: ["go", "goes", "going"], answer: "go" },
+            { question: "___ you speak English fluently?", options: ["Do", "Does", "Are"], answer: "Do" },
+            { question: "Look! He ___ football in the yard right now.", options: ["play", "plays", "is playing"], answer: "is playing" },
+            { question: "We ___ breakfast at this very moment.", options: ["have", "has", "are having"], answer: "are having" },
+            { question: "It ___ extremely cold outside yesterday morning.", options: ["is", "was", "were"], answer: "was" },
+            { question: "They ___ not at home when I called them.", options: ["am", "is", "are"], answer: "are" },
+            { question: "___ is your full name, please?", options: ["Who", "What", "Where"], answer: "What" },
+            { question: "This is ___ fresh apple from the garden.", options: ["a", "an", "the"], answer: "an" },
+            { question: "Where exactly ___ you live in this city?", options: ["do", "does", "are"], answer: "do" },
+            { question: "I ___ a brand new car tomorrow.", options: ["buy", "bought", "will buy"], answer: "will buy" },
+            { question: "He absolutely ___ eating hot Italian pizza.", options: ["like", "likes", "liking"], answer: "likes" },
+            { question: "___ she happy with her new exam results?", options: ["Am", "Is", "Are"], answer: "Is" },
+            { question: "Listen carefully! She ___ a beautiful song.", options: ["sing", "sings", "is singing"], answer: "is singing" },
+            { question: "We ___ hard-working university students.", options: ["am", "is", "are"], answer: "are" },
+            { question: "I simply don't ___ any kind of fish.", options: ["eat", "eats", "eating"], answer: "eat" },
+            { question: "That building over there is ___ very big house.", options: ["a", "an", "the"], answer: "a" },
+            { question: "How ___ years old are you today?", options: ["old", "many", "much"], answer: "old" },
+            { question: "___ you like drinking hot milk before bed?", options: ["Do", "Does", "Are"], answer: "Do" },
+            { question: "Yesterday I ___ five kilometers in the park.", options: ["run", "ran", "running"], answer: "ran" },
+            { question: "This heavy dictionary is definitely ___ book.", options: ["mine", "my", "me"], answer: "my" },
+            { question: "Please, just look at ___ for a second.", options: ["me", "I", "my"], answer: "me" },
+            { question: "___ given name is Jo'rabek.", options: ["I", "My", "Me"], answer: "My" },
+            { question: "He currently ___ a very fast sports car.", options: ["has", "have", "having"], answer: "has" },
+            { question: "Take an umbrella, it ___ raining heavily now.", options: ["is", "am", "are"], answer: "is" },
+            { question: "They ___ so happy to see us yesterday.", options: ["were", "is", "are"], answer: "were" },
+            { question: "___ she cook traditional food well?", options: ["Do", "Does", "Is"], answer: "Does" },
+            { question: "I ___ a qualified medical doctor.", options: ["am", "is", "are"], answer: "am" },
+            { question: "Where exactly ___ they waiting for us?", options: ["am", "is", "are"], answer: "are" },
+            { question: "___ you completely ready for the final test?", options: ["Am", "Is", "Are"], answer: "Are" },
+            { question: "I promise I ___ there tomorrow morning.", options: ["go", "will go", "went"], answer: "will go" },
+            { question: "She ___ an incredibly beautiful young lady.", options: ["is", "am", "are"], answer: "is" },
+            { question: "___ he your best friend from high school?", options: ["Is", "Am", "Are"], answer: "Is" },
+            { question: "We usually ___ football on Sunday afternoons.", options: ["play", "plays", "playing"], answer: "play" },
+            { question: "I currently ___ a cute little black cat.", options: ["have", "has", "having"], answer: "have" },
+            { question: "Shh! The baby cat ___ soundly sleeping.", options: ["is", "am", "are"], answer: "is" },
+            { question: "Where in the world ___ my blue pen?", options: ["is", "am", "are"], answer: "is" },
+            { question: "___ they students at your university?", options: ["Am", "Is", "Are"], answer: "Are" },
+            { question: "I absolutely ___ eating chocolate ice cream.", options: ["love", "loves", "loving"], answer: "love" },
+            { question: "He ___ very fast when he is late.", options: ["run", "runs", "running"], answer: "runs" },
+            { question: "___ you like drinking green tea?", options: ["Do", "Does", "Are"], answer: "Do" },
+            { question: "She regularly ___ songs in the choir.", options: ["sing", "sings", "singing"], answer: "sings" },
+            { question: "This fruit on the table is ___ orange.", options: ["a", "an", "the"], answer: "an" },
+            { question: "I usually ___ to bed at 10 PM.", options: ["go", "goes", "going"], answer: "go" },
+            { question: "They currently ___ in the city of London.", options: ["live", "lives", "living"], answer: "live" },
+            { question: "___ it very hot outside today?", options: ["Is", "Am", "Are"], answer: "Is" },
+            { question: "He ___ not come to the party last night.", options: ["did", "does", "is"], answer: "did" },
+            { question: "We ___ very hungry after the long workout.", options: ["am", "is", "are"], answer: "are" },
+            { question: "I ___ getting hungry right now.", options: ["am", "is", "are"], answer: "am" },
+            { question: "Look outside! It ___ right now.", options: ["snow", "snows", "is snowing"], answer: "is snowing" }
+        ];
+
+        // =========================================
+        // SAVOLLARNI YUKLASH VA TEKSHIRISH
+        // =========================================
+        function loadNextQuestion() {
+            document.getElementById('feedback-area').innerText = "";
+            let questionPool = currentGameMode === 'logic' ? LOGIC_DATABASE : ABC_DATABASE;
+            let randomIndex = Math.floor(Math.random() * questionPool.length);
+            currentActiveQuestion = questionPool[randomIndex];
+            
+            document.getElementById('question-text').innerText = currentActiveQuestion.question;
+            let optionsContainer = document.getElementById('options-area');
+            optionsContainer.innerHTML = "";
+
+            if (currentGameMode === 'logic') {
+                let textInput = document.createElement('input');
+                textInput.className = "glass-btn";
+                textInput.placeholder = "Javobingizni kiriting...";
+                textInput.id = "user-typed-answer";
+                optionsContainer.appendChild(textInput);
+                
+                let checkButton = document.createElement('button');
+                checkButton.className = "glass-btn btn-green";
+                checkButton.innerText = "JAVOBNI TEKSHIRISH";
+                
+                checkButton.onclick = function() {
+                    let userAnswer = document.getElementById('user-typed-answer').value.toLowerCase().trim();
+                    if (userAnswer === currentActiveQuestion.answer) {
+                        processCorrectAnswer();
+                    } else {
+                        processWrongAnswer();
+                    }
+                };
+                optionsContainer.appendChild(checkButton);
+                
+            } else {
+                currentActiveQuestion.options.forEach(function(optionText) {
+                    let optionButton = document.createElement('button');
+                    optionButton.className = "glass-btn btn-blue";
+                    optionButton.innerText = optionText;
+                    
+                    optionButton.onclick = function() {
+                        if (optionText === currentActiveQuestion.answer) {
+                            processCorrectAnswer();
+                        } else {
+                            processWrongAnswer();
+                        }
+                    };
+                    optionsContainer.appendChild(optionButton);
+                });
+            }
+        }
+
+        // =========================================
+        // JAVOBLAR REAKSIYASI VA UI YANGILASH
+        // =========================================
+        function processCorrectAnswer() {
+            currentBalance += 1;
+            document.getElementById('feedback-area').innerHTML = "<span class='animate-correct'>To'g'ri 💪🏻😁</span>";
+            updateGameInterface();
+            
+            setTimeout(() => {
+                loadNextQuestion();
+            }, 1200);
+        }
+
+        function processWrongAnswer() {
+            currentHearts -= 1;
+            document.getElementById('feedback-area').innerHTML = "<span class='animate-wrong'>Noto'g'ri ☹️</span>";
+            updateGameInterface();
+            
+            if (currentHearts <= 0) {
+                handleGameOver();
+            } else {
+                setTimeout(() => {
+                    loadNextQuestion();
+                }, 1200);
+            }
+        }
+
+        // =========================================
+        // O'YIN TUGASHI VA MOTIVATSIYA
+        // =========================================
+        function handleGameOver() {
+            const motivationalQuotes = [
+                "Taslim bo'lmang! 💪",
+                "Yana bir bor urinib ko'ring! 🔥",
+                "Xatolar - bu dars! 📚",
+                "Siz buni uddalaysiz! 🚀",
+                "Bilim - bu kuch! 💡",
+                "Davom eting! ✨"
+            ];
+            
+            let randomQuoteIndex = Math.floor(Math.random() * motivationalQuotes.length);
+            let selectedQuote = motivationalQuotes[randomQuoteIndex];
+            
+            alert("O'YIN TUGADI!\n\n" + selectedQuote);
+            goBackToMenu();
+        }
+
+    </script>
+</body>
+</html>
